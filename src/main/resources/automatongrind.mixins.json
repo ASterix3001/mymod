@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.automatongrind.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ContainerDropMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
