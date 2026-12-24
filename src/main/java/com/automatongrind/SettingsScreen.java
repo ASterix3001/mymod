@@ -39,12 +39,15 @@ public class SettingsScreen extends Screen {
             DropAnimation.test();
         });
 
-        option(left, top + 128, () -> "Add waypoint here", () -> {
+        option(left, top + 120, () -> "Respawn timer: " + (Config.respawn == 0 ? "Auto" : Config.respawn * 30 + "s"),
+                () -> Config.respawn = (Config.respawn + 1) % 5);
+
+        option(left, top + 144, () -> "Add waypoint here", () -> {
             if (minecraft.player != null) Waypoints.add(minecraft.player.position());
         });
-        option(right, top + 128, () -> "Clear waypoints", Waypoints::clear);
-        option(left, top + 152, () -> "Reset stats", resetStats);
-        option(right, top + 152, () -> "Done", this::onClose);
+        option(right, top + 144, () -> "Clear waypoints", Waypoints::clear);
+        option(left, top + 168, () -> "Reset stats", resetStats);
+        option(right, top + 168, () -> "Done", this::onClose);
     }
 
     private void option(int x, int y, Supplier<String> label, Runnable action) {

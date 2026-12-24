@@ -20,6 +20,8 @@ public final class Config {
     public static int corner = 0;
     public static int size = 1;
     public static int color = 0;
+    /** 0 is Auto, otherwise steps of 30 seconds. */
+    public static int respawn = 0;
 
     private Config() {}
 
@@ -44,6 +46,7 @@ public final class Config {
         corner = number(p, "corner", 0, 4);
         size = number(p, "size", 1, 3);
         color = number(p, "color", 0, 4);
+        respawn = number(p, "respawn", 0, 5);
     }
 
     public static void save() {
@@ -57,6 +60,7 @@ public final class Config {
         p.setProperty("corner", String.valueOf(corner));
         p.setProperty("size", String.valueOf(size));
         p.setProperty("color", String.valueOf(color));
+        p.setProperty("respawn", String.valueOf(respawn));
         try (Writer writer = Files.newBufferedWriter(file())) {
             p.store(writer, "Automaton Grinder");
         } catch (IOException e) {
