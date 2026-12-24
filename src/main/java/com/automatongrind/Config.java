@@ -22,6 +22,8 @@ public final class Config {
     public static int color = 0;
     /** 0 is Auto, otherwise steps of 30 seconds. */
     public static int respawn = 0;
+    /** Waypoints closer than (merge + 1) * 5 blocks become one. */
+    public static int merge = 0;
 
     private Config() {}
 
@@ -47,6 +49,7 @@ public final class Config {
         size = number(p, "size", 1, 3);
         color = number(p, "color", 0, 4);
         respawn = number(p, "respawn", 0, 5);
+        merge = number(p, "merge", 0, 4);
     }
 
     public static void save() {
@@ -61,6 +64,7 @@ public final class Config {
         p.setProperty("size", String.valueOf(size));
         p.setProperty("color", String.valueOf(color));
         p.setProperty("respawn", String.valueOf(respawn));
+        p.setProperty("merge", String.valueOf(merge));
         try (Writer writer = Files.newBufferedWriter(file())) {
             p.store(writer, "Automaton Grinder");
         } catch (IOException e) {

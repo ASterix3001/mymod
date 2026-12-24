@@ -42,6 +42,9 @@ public class SettingsScreen extends Screen {
         option(left, top + 120, () -> "Respawn timer: " + (Config.respawn == 0 ? "Auto" : Config.respawn * 30 + "s"),
                 () -> Config.respawn = (Config.respawn + 1) % 5);
 
+        option(right, top + 120, () -> "Merge radius: " + (Config.merge + 1) * 5 + " blocks",
+                () -> Config.merge = (Config.merge + 1) % 4);
+
         option(left, top + 144, () -> "Add waypoint here", () -> {
             if (minecraft.player != null) Waypoints.add(minecraft.player.position());
         });

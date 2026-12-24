@@ -48,7 +48,7 @@ public final class Waypoints {
     /** The waypoint close to this position, creating one if needed. */
     private static Spot spotAt(Vec3 position) {
         for (Spot spot : SPOTS) {
-            if (spot.pos.distanceTo(position) < 8) return spot;
+            if (spot.pos.distanceTo(position) <= (Config.merge + 1) * 5) return spot;
         }
         if (SPOTS.size() >= 60) SPOTS.remove(0);
         Spot spot = new Spot(position);

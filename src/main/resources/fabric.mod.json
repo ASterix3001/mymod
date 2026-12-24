@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "automatongrind",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "name": "Automaton Grinder",
   "description": "Automaton part tracker and drop animations for Hypixel SkyBlock. Display only, no automation.",
   "environment": "client",
