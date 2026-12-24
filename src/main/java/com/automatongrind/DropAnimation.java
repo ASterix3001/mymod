@@ -19,6 +19,7 @@ public final class DropAnimation {
 
     /** The player dropped an item. */
     public static void thrown(ItemStack stack) {
+        if (!Config.throwAnim) return;
         String itemName = stack.getHoverName().getString();
         boolean eye = itemName.contains("Summoning Eye");
         // Do not let an ordinary drop cut off a rare one that is still playing.
@@ -28,13 +29,20 @@ public final class DropAnimation {
 
     /** The game announced a rare drop in chat. */
     public static void loot(String itemName) {
+        if (!Config.rareAnim) return;
         ItemStack stack = new ItemStack(itemName.contains("Summoning Eye") ? Items.ENDER_EYE : Items.NETHER_STAR);
         play(stack, "RARE DROP!", itemName, true);
     }
 
     /** A new Automaton part arrived in the inventory. */
     public static void part(ItemStack stack) {
+        if (!Config.partAnim) return;
         play(stack.copy(), "AUTOMATON PART!", stack.getHoverName().getString(), true);
+    }
+
+    /** Always plays, even when animations are switched off. */
+    public static void test() {
+        play(new ItemStack(Items.ENDER_EYE), "RARE DROP!", "Summoning Eye", true);
     }
 
     private static void play(ItemStack stack, String newTitle, String itemName, boolean isRare) {
@@ -43,6 +51,7 @@ public final class DropAnimation {
         name = itemName;
         rare = isRare;
         start = System.currentTimeMillis();
+        if (!Config.sound) return;
         Minecraft.getInstance().getSoundManager().play(isRare
                 ? SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f)
                 : SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_CHIME, 1.4f));
