@@ -54,6 +54,8 @@ public class AutomatonGrind implements ClientModInitializer {
         });
 
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("automatongrind", "hud"), (graphics, delta) -> {
+            // Checked every frame as well, so a quick tap of the drop key is not missed.
+            if (Minecraft.getInstance().options.keyDrop.isDown()) dropKeyTicks = 3;
             drawTracker(graphics);
             DropAnimation.render(graphics);
         });
@@ -98,16 +100,21 @@ public class AutomatonGrind implements ClientModInitializer {
 
         // Count parts. While a menu is open, items being moved around are not new drops.
         int[] count = new int[PARTS.length];
+        ItemStack[] found = new ItemStack[PARTS.length];
         for (ItemStack stack : client.player.getInventory().getNonEquipmentItems()) {
             if (stack.isEmpty()) continue;
             String name = stack.getHoverName().getString();
             for (int i = 0; i < PARTS.length; i++) {
-                if (name.contains(PARTS[i])) count[i] += stack.getCount();
+                if (name.contains(PARTS[i])) {
+                    count[i] += stack.getCount();
+                    found[i] = stack;
+                }
             }
         }
         for (int i = 0; i < PARTS.length; i++) {
             if (!needBaseline && !screenOpen && count[i] > have[i]) {
                 gained[i] += count[i] - have[i];
+                DropAnimation.part(found[i]);
                 if (sessionStart == 0) sessionStart = System.currentTimeMillis();
             }
             have[i] = count[i];

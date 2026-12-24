@@ -32,6 +32,11 @@ public final class DropAnimation {
         play(stack, "RARE DROP!", itemName, true);
     }
 
+    /** A new Automaton part arrived in the inventory. */
+    public static void part(ItemStack stack) {
+        play(stack.copy(), "AUTOMATON PART!", stack.getHoverName().getString(), true);
+    }
+
     private static void play(ItemStack stack, String newTitle, String itemName, boolean isRare) {
         icon = stack;
         title = newTitle;
